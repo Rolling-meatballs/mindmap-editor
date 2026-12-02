@@ -1,4 +1,4 @@
-# Design Tokens — webui-react
+# Design Tokens — mindmap-editor
 
 Extracted from existing M1 toolbar and dialog components. This is a living snapshot,
 not a redesign. All values come from the shipped Tailwind classes in `src/ui/`.
