@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mindmap web host demo</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html, body { margin: 0; height: 100%; font: 13px/1.4 system-ui, sans-serif; color: #1e293b; }
+      body { display: flex; flex-direction: column; }
+      header { display: flex; gap: 12px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+      header .status { margin-left: auto; color: #64748b; }
+      iframe { flex: 1; border: 0; width: 100%; }
+    </style>
+  </head>
+  <body>
+    <!-- A minimal embedding page: the same thing devhub (or any web app) does.
+         It owns the file; the editor in the iframe only edits. -->
+    <header>
+      <strong>宿主演示</strong>
+      <input type="file" id="file" accept=".xmind,.km" data-testid="file-input" />
+      <span class="status" id="status" data-testid="host-status">选一个 .xmind 或 .km 文件</span>
+    </header>
+    <iframe id="editor" src="./index.html" title="脑图编辑器"></iframe>
+    <script type="module" src="/src/demo/demoHost.ts"></script>
+  </body>
+</html>
