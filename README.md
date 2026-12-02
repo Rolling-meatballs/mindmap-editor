@@ -10,7 +10,7 @@ web page through an `<iframe>`.
 
 ## Features
 
-- Edit topics, notes, links, priority, images; templates and zoom.
+- Edit topics in place (double click, F2, or right after Tab/Enter insertion; IME-safe), notes, links, priority, images; templates and zoom.
 - **XMind read/write inside the editor.** Opens XMind 2020+ (`content.json`, all sheets)
   and XMind 8 (`content.xml`, read-only). Saving patches the original workbook instead of
   regenerating it: titles, notes, links, priority, fold state and tree shape are written

@@ -5,6 +5,7 @@ import { disposeWorkbook, readXmind, writeXmind, type XmindWorkbook } from './fo
 import { getHost, onHostMessage } from './host/hostBridge';
 import { type EngineStore } from './store/engineStore';
 import { SheetTabs } from './ui/SheetTabs';
+import { TitleEditor, type TitleEditorHandle } from './ui/TitleEditor';
 import { Toolbar } from './ui/Toolbar';
 
 // An open .xmind: the parsed workbook plus the edited .km of each sheet the
@@ -23,6 +24,8 @@ export function App() {
   const [book, setBook] = useState<OpenWorkbook | null>(null);
   // Mirror for event handlers that must see the latest workbook synchronously.
   const bookRef = useRef<OpenWorkbook | null>(null);
+  const mainRef = useRef<HTMLElement>(null);
+  const titleEditor = useRef<TitleEditorHandle>(null);
   const host = getHost();
 
   const replaceBook = (next: OpenWorkbook | null) => {
@@ -111,6 +114,7 @@ export function App() {
           store={store}
           onSave={doSave}
           savedLabel={savedLabel}
+          onInserted={() => setTimeout(() => titleEditor.current?.start(), 0)}
           saveDisabledReason={readOnly ? 'XMind 8 格式只能查看，请先用 XMind 另存为新版本格式' : undefined}
         />
       ) : (
@@ -123,8 +127,9 @@ export function App() {
           {error}
         </div>
       ) : null}
-      <main className="relative flex-1">
+      <main ref={mainRef} className="relative flex-1">
         <MindCanvas onReady={onReady} onError={(e) => setError(String(e))} />
+        {engine ? <TitleEditor ref={titleEditor} engine={engine} container={mainRef} /> : null}
       </main>
       {book && book.wb.sheets.length > 1 ? (
         <SheetTabs titles={book.wb.sheets.map((s) => s.title)} active={book.active} onSelect={switchSheet} />

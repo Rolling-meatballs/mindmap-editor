@@ -19,7 +19,9 @@ export type EngineEvent =
   | 'selectionchange' // selected node set changed
   | 'modechange' // edit/readonly mode changed
   | 'zoom' // viewport zoom changed
-  | 'viewchange'; // pan/scroll changed
+  | 'viewchange' // pan/scroll changed
+  | 'dblclick' // double click on the canvas (event target may be a node)
+  | 'keydown'; // key pressed while the canvas has focus
 
 /**
  * Command query state from kityminder-core:
@@ -75,6 +77,18 @@ export interface IMindEngine {
   getRoot(): unknown;
   /** Currently selected nodes. */
   getSelectedNodes(): unknown[];
+
+  /**
+   * Screen rectangle of the single selected node, or null when zero or several
+   * nodes are selected. Used to place the in-place title editor.
+   */
+  getSelectedNodeRect(): DOMRect | null;
+  /** Title of the single selected node ('' if none). */
+  getSelectedText(): string;
+  /** Set the title of the selected node(s); a no-op if nothing is selected. */
+  setSelectedText(text: string): void;
+  /** Give keyboard focus back to the canvas (after an overlay closes). */
+  focus(): void;
 
   /** Whether window.kity + window.kityminder globals are present. */
   isReady(): boolean;

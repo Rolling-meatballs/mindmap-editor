@@ -1,6 +1,13 @@
 import type { KMinderInstance } from '../vite-env';
 import type { EngineEvent, IMindEngine, KMJson } from './types';
 
+/** The bits of a kityminder node this adapter touches. */
+interface KNode {
+  data?: { text?: string };
+  getText?: () => string;
+  getRenderContainer?: () => { node?: Element } | undefined;
+}
+
 // Adapter over the self-owned BSD kityminder-core. The globals window.kity /
 // window.kityminder come from classic <script> tags (see index.html); this file
 // is the ONLY place that reads them. Everything else uses IMindEngine.
@@ -135,6 +142,30 @@ class KityMinderEngine implements IMindEngine {
 
   getSelectedNodes(): unknown[] {
     return this.minder.getSelectedNodes();
+  }
+
+  getSelectedNodeRect(): DOMRect | null {
+    const nodes = this.minder.getSelectedNodes() as KNode[];
+    if (nodes.length !== 1) return null;
+    const el = nodes[0].getRenderContainer?.()?.node as Element | undefined;
+    return el ? el.getBoundingClientRect() : null;
+  }
+
+  getSelectedText(): string {
+    const nodes = this.minder.getSelectedNodes() as KNode[];
+    return nodes.length === 1 ? String(nodes[0].getText?.() ?? nodes[0].data?.text ?? '') : '';
+  }
+
+  setSelectedText(text: string): void {
+    if (!this.minder.getSelectedNodes().length) return;
+    this.minder.execCommand('text', text);
+  }
+
+  focus(): void {
+    // The engine routes keys through its hidden receiver input; focusing the
+    // minder re-selects that input.
+    (this.minder as unknown as { focus?: () => void }).focus?.();
+    (this.minder as unknown as { fire?: (e: string) => void }).fire?.('focus');
   }
 
   isReady(): boolean {

@@ -30,11 +30,13 @@ interface ToolbarProps {
   savedLabel: string;
   /** When set, Save is disabled and this explains why (tooltip). */
   saveDisabledReason?: string;
+  /** Called after the toolbar inserted a node (to start editing its title). */
+  onInserted?: () => void;
 }
 
 const SEP = <RToolbar.Separator className="mx-1 h-5 w-px bg-slate-200" />;
 
-export function Toolbar({ engine, store, onSave, savedLabel, saveDisabledReason }: ToolbarProps) {
+export function Toolbar({ engine, store, onSave, savedLabel, saveDisabledReason, onInserted }: ToolbarProps) {
   // Reactive command state/value — re-renders on engine interactchange/zoom/etc.
   const zoomOutDisabled = useCommandState(store, engine, 'zoomout') < 0;
   const zoomInDisabled = useCommandState(store, engine, 'zoomin') < 0;
@@ -79,7 +81,10 @@ export function Toolbar({ engine, store, onSave, savedLabel, saveDisabledReason 
 
         {SEP}
         {/* insert */}
-        <ToolbarButton tip={"插入"} icon={ListPlus} onClick={() => exec('appendchildnode')} disabled={addChildDisabled}/>
+        <ToolbarButton tip={"插入"} icon={ListPlus} onClick={() => {
+          exec('appendchildnode');
+          onInserted?.();
+        }} disabled={addChildDisabled}/>
         <ToolbarButton tip={"删除"} icon={Trash2} onClick={() => exec('removenode')} disabled={removeDisabled}/>
 
         {SEP}
