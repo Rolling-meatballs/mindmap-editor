@@ -59,17 +59,8 @@ export function Toolbar({ engine, store, onSave, savedLabel, saveDisabledReason 
     <Tooltip.Provider delayDuration={400}>
       <RToolbar.Root
         aria-label="Mindmap toolbar"
-        className="flex h-11 shrink-0 items-center gap-0.5 border-b border-slate-200 bg-slate-50 px-2"
+        className="flex h-11 shrink-0 items-center gap-0.5 overflow-x-auto whitespace-nowrap border-b border-slate-200 bg-slate-50 px-2"
       >
-        <span className="mr-1 select-none px-1 text-sm font-semibold tracking-tight text-slate-700">
-         My Mindmap
-        </span>
-        <span className="mr-1 select-none rounded bg-slate-200 px-1.5 py-0.5 text-[11px] text-slate-600">
-          React · M1
-        </span>
-
-        {SEP}
-
         {/* Zoom group */}
         <ToolbarButton tip="缩小" icon={ZoomOut} onClick={() => exec('zoomout')} disabled={zoomOutDisabled} />
         <RToolbar.Button asChild>
@@ -127,11 +118,11 @@ export function Toolbar({ engine, store, onSave, savedLabel, saveDisabledReason 
               disabled={!!saveDisabledReason}
               title={saveDisabledReason}
               data-testid="save-btn"
-              aria-label="Save"
+              aria-label="保存"
               className="flex h-8 items-center gap-1.5 rounded-md bg-slate-800 px-2.5 text-xs font-medium text-white transition-colors hover:bg-slate-700 active:bg-slate-900 disabled:cursor-not-allowed disabled:bg-slate-400"
             >
               <Save size={15} strokeWidth={2} />
-              Save
+              保存
             </button>
           </RToolbar.Button>
           <ToolbarButton tip={'导出 PNG'} icon={Download} onClick={exportPng} />
